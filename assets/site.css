@@ -5,3 +5,6 @@ main{background-size:100% auto;background-repeat:repeat-y;background-position:ce
 
 /* Mirror alternate watercolor tiles so their edges meet without visible seams. */
 main,main:has(.hero){background:var(--paper);position:relative;isolation:isolate}main::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url('/assets/watercolor-seamless.svg');background-size:max(100%,900px) auto;background-repeat:repeat-y;background-position:center top}.approach,.closing{background:transparent}@media(max-width:600px){main::before{background-size:760px auto}}
+
+/* Crossfade the watercolor edges rather than joining rasterized SVG tiles. */
+main::before{background-image:url('/assets/watercolor.svg');background-repeat:no-repeat;background-size:100% 100%;background-position:center;opacity:.95}main:has(.hero)::before{background-image:url('/assets/watercolor.svg'),url('/assets/watercolor.svg');background-size:100% 100%,100% 100%;background-repeat:no-repeat} @media(max-width:600px){main:has(.hero)::before{background-size:100% 100%,100% 100%}}
