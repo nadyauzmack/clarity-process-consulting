@@ -4,3 +4,6 @@
 
 /* One shared, seamless watercolor surface for every page. The repeating gradients have identical endpoint colors and slopes; the artwork is feathered over them. */
 main{position:relative;isolation:isolate;background:var(--paper)}main::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(90deg,#dccde755,transparent 45%,#dce4f366),repeating-linear-gradient(180deg,#dccde788 0px,#fafafd55 240px,#dce4f399 480px,#fafafd55 720px,#dccde788 960px);background-size:100% 100%;background-repeat:no-repeat}main::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('/assets/watercolor.svg') center top/100% 1050px repeat-y;opacity:.65;mask-image:repeating-linear-gradient(180deg,transparent 0px,#000 100px,#000 950px,transparent 1050px);mask-size:100% 1050px}.approach,.closing{background:transparent}.service-card:nth-child(odd){background:#eee5f4b8}.service-card:nth-child(even){background:#e8eef8b8}.steps>div{background:#fafafdba}@media(max-width:600px){main::after{background-size:760px 1050px}}
+
+/* Center process card titles horizontally and vertically, including multiline titles. */
+.steps>div{display:grid;place-items:center;text-align:center}.steps h3{margin:0;text-align:center;width:100%}
